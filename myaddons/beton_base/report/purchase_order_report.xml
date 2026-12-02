@@ -237,6 +237,8 @@
                             <tr style="background:#1a3c69; color:#fff;">
                                 <th style="padding:7px 8px; text-align:left;">Référence</th>
                                 <th style="padding:7px 8px; text-align:left;">Date</th>
+                                <th style="padding:7px 8px; text-align:left;">N° de bon</th>
+                                <th style="padding:7px 8px; text-align:left;">Date de bon</th>
                                 <th style="padding:7px 8px; text-align:left;">Fournisseur</th>
                                 <th style="padding:7px 8px; text-align:left;">Produits</th>
                                 <th style="padding:7px 8px; text-align:right;">Montant HT</th>
@@ -252,6 +254,12 @@
                                     </td>
                                     <td style="padding:6px 8px; border-bottom:1px solid #e6edf3;">
                                         <span t-esc="o.date_order" t-options='{"widget": "date"}'/>
+                                    </td>
+                                    <td style="padding:6px 8px; border-bottom:1px solid #e6edf3;">
+                                        <span t-esc="o.numero_bon or ''"/>
+                                    </td>
+                                    <td style="padding:6px 8px; border-bottom:1px solid #e6edf3;">
+                                        <span t-if="o.date_bon" t-esc="o.date_bon" t-options='{"widget": "date"}'/>
                                     </td>
                                     <td style="padding:6px 8px; border-bottom:1px solid #e6edf3;">
                                         <span t-esc="o.partner_id.name or ''"/>
@@ -276,7 +284,7 @@
                         </tbody>
                         <tfoot>
                             <tr style="background:#1a3c69; color:#fff; font-weight:700;">
-                                <td colspan="4" style="padding:7px 8px;">Total</td>
+                                <td colspan="6" style="padding:7px 8px;">Total</td>
                                 <td class="text-end" style="padding:7px 8px;">
                                     <span t-esc="'%.2f' % sum(docs.mapped('amount_untaxed'))"/>
                                 </td>

@@ -19,7 +19,8 @@
             </xpath>
 
             <!-- Numéro et date de bon -->
-            <xpath expr="//field[@name='partner_ref']" position="after">
+            <!-- placés en tête du groupe de droite, avant Date de confirmation / Échéance -->
+            <xpath expr="//field[@name='date_order']" position="before">
                 <field name="numero_bon"/>
                 <field name="date_bon"/>
             </xpath>
