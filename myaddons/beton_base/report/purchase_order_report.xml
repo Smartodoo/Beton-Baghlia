@@ -14,6 +14,14 @@
                 <strong>Date de la demande :</strong>
                 <p t-field="o.date_planned" class="m-0"/>
             </div>
+            <div t-if="o.numero_bon" class="col-3 bm-2">
+                <strong>N° de bon :</strong>
+                <p t-field="o.numero_bon" class="m-0"/>
+            </div>
+            <div t-if="o.date_bon" class="col-3 bm-2">
+                <strong>Date de bon :</strong>
+                <p t-field="o.date_bon" class="m-0"/>
+            </div>
         </xpath>
 
         <!-- === Supprimer la colonne "Date Req." de l'en-tête du tableau === -->
