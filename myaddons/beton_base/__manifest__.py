@@ -1,6 +1,6 @@
 {
     'name': 'Gestion Centrale à Béton',
-    'version': '17.0.1.0.2',
+    'version': '17.0.1.0.3',
     'category': 'Manufacturing',
     'summary': 'Gestion complète d\'une centrale à béton',
     'description': """

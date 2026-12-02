@@ -17,6 +17,48 @@
             <xpath expr="//field[@name='order_line']/form//field[@name='product_qty']" position="after">
                 <field name="qty_en_stock"/>
             </xpath>
+
+            <!-- Numéro et date de bon -->
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="numero_bon"/>
+                <field name="date_bon"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Numéro / date de bon dans les listes (Demandes de prix + Bons de commande) -->
+    <record id="view_purchase_order_kpis_tree_inherit_beton_bon" model="ir.ui.view">
+        <field name="name">purchase.order.kpis.tree.inherit.beton.bon</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="numero_bon" optional="show"/>
+                <field name="date_bon" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_purchase_order_view_tree_inherit_beton_bon" model="ir.ui.view">
+        <field name="name">purchase.order.view.tree.inherit.beton.bon</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="numero_bon" optional="show"/>
+                <field name="date_bon" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Recherche par numéro de bon -->
+    <record id="view_purchase_order_search_inherit_beton_bon" model="ir.ui.view">
+        <field name="name">purchase.order.search.inherit.beton.bon</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="numero_bon"/>
+            </xpath>
         </field>
     </record>
 </odoo>

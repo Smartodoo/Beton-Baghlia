@@ -49,6 +49,19 @@ class PurchaseOrderLine(models.Model):
 class PurchaseOrder(models.Model):
     _inherit = 'purchase.order'
 
+    numero_bon = fields.Char(
+        string="Numéro de bon",
+        copy=False,
+        tracking=True,
+        help="Numéro du bon (papier) fourni par le fournisseur.",
+    )
+    date_bon = fields.Date(
+        string="Date de bon",
+        copy=False,
+        tracking=True,
+        help="Date figurant sur le bon (papier) du fournisseur.",
+    )
+
     def button_confirm(self):
         result = super().button_confirm()
         for order in self:
