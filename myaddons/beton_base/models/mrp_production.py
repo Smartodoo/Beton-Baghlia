@@ -393,3 +393,9 @@ class BetonTransportLigne(models.Model):
     heure_depart = fields.Datetime(string="Heure départ centrale")
     heure_arrivee = fields.Datetime(string="Heure arrivée chantier")
     temps_attente = fields.Float(string="Temps d'attente (min)")
+
+    @api.onchange('vehicle_id')
+    def _onchange_vehicle_id_chauffeur(self):
+        """Récupère automatiquement le chauffeur = conducteur de la fiche véhicule."""
+        for line in self:
+            line.chauffeur_id = line.vehicle_id._get_chauffeur_employee() if line.vehicle_id else False

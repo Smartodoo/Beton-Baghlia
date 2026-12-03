@@ -4,8 +4,7 @@ from odoo import api, fields, models
 class ResPartner(models.Model):
     _inherit = 'res.partner'
 
-    # === Chauffeur ===
-    is_chauffeur = fields.Boolean(string="Est un chauffeur")
+    # Chauffeur (is_chauffeur) : défini dans fleet_customisation.
 
     # === Champs Client Béton ===
     is_client_beton = fields.Boolean(string="Client Béton")

@@ -9,22 +9,11 @@
             <!-- Ajouter les champs béton dans le groupe "Vehicle" (avant category_id) -->
             <xpath expr="//field[@name='category_id']" position="before">
                 <field name="capacite_m3"/>
-                <field name="consommation_moyenne"/>
                 <field name="cout_km"/>
                 <field name="etat_camion"/>
             </xpath>
-            <!-- Champs Permis du conducteur (après driver_id) -->
-            <xpath expr="//field[@name='driver_id']" position="after">
-                <field name="numero_permis"/>
-                <field name="date_delivrance_permis"/>
-                <field name="date_expiration_permis"/>
-                <field name="categorie_permis_id"/>
-            </xpath>
-            <!-- Traçabilité & affectation (après vin_sn) -->
-            <xpath expr="//field[@name='vin_sn']" position="after">
-                <field name="ancien_matricule"/>
-                <field name="societe_appartenance_id"/>
-            </xpath>
+            <!-- Permis du conducteur, ancien matricule, société d'appartenance et
+                 consommation moyenne : affichés par fleet_customisation. -->
             <!-- Onglet Pièces jointes sur le véhicule -->
             <xpath expr="//notebook" position="inside">
                 <page string="Pièces jointes" name="documents_vehicle">
@@ -55,27 +44,11 @@
     <record id="view_fleet_vehicle_log_contract_form_inherit_beton" model="ir.ui.view">
         <field name="name">fleet.vehicle.log.contract.form.inherit.beton</field>
         <field name="model">fleet.vehicle.log.contract</field>
-        <field name="inherit_id" ref="fleet.fleet_vehicle_log_contract_view_form"/>
+        <field name="inherit_id" ref="fleet_customisation.view_fleet_vehicle_log_contract_form_inherit_custom"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='vehicle_id']" position="after">
-                <field name="vehicle_license_plate"/>
-            </xpath>
-            <!-- Section Informations du véhicule juste après la section Vehicle (avant Cost) -->
-            <xpath expr="//field[@name='amount']/../.." position="before">
-                <group string="Informations du véhicule" col="2" invisible="not vehicle_id">
-                    <group string="Identification">
-                        <field name="vehicle_brand_id"/>
-                        <field name="vehicle_model_id"/>
-                        <field name="vehicle_license_plate"/>
-                        <field name="vehicle_vin_sn"/>
-                        <field name="vehicle_model_year"/>
-                        <field name="vehicle_color"/>
-                    </group>
-                    <group string="Caractéristiques techniques">
-                        <field name="vehicle_fuel_type"/>
-                        <field name="vehicle_transmission"/>
-                        <field name="vehicle_horsepower"/>
-                        <field name="vehicle_power"/>
+            <!-- La section "Informations du véhicule" et les pièces jointes viennent de
+                 fleet_customisation ; on y ajoute seulement les infos béton. -->
+            <xpath expr="//field[@name='vehicle_power']" position="after">
                         <field name="vehicle_capacite_m3"/>
                         <field name="vehicle_consommation_moyenne"/>
                         <field name="vehicle_cout_km"/>
@@ -84,13 +57,6 @@
                                decoration-info="vehicle_etat_camion == 'en_mission'"
                                decoration-danger="vehicle_etat_camion == 'en_panne'"
                                decoration-warning="vehicle_etat_camion == 'en_maintenance'"/>
-                    </group>
-                </group>
-            </xpath>
-            <!-- Pièces jointes en bas du formulaire -->
-            <xpath expr="//sheet" position="inside">
-                <separator string="Pièces jointes"/>
-                <field name="document_ids" widget="many2many_binary" string="Pièces jointes"/>
             </xpath>
         </field>
     </record>
